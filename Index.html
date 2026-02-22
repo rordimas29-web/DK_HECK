@@ -1,0 +1,258 @@
+<!DOCTYPE html>  <html>  
+<head>  
+<meta charset="UTF-8">  
+<title>DK_HECK</title>  <style>  
+body{  
+  margin:0;  
+  background:black;  
+  font-family:monospace;  
+  color:#0ff;  
+  text-align:center;  
+  overflow:hidden;  
+}  
+  
+/* MATRIX */  
+canvas{  
+  position:fixed;  
+  top:0;  
+  left:0;  
+  z-index:-1;  
+}  
+  
+/* SPLASH */  
+.logo{  
+  font-size:60px;  
+  background:linear-gradient(90deg,#7a00ff,#00f0ff,#ff00f7,#00ffcc);  
+  background-size:400%;  
+  -webkit-background-clip:text;  
+  color:transparent;  
+  animation:move 5s linear infinite;  
+  text-shadow:0 0 20px rgba(122,0,255,0.7);  
+}  
+  
+.creator{  
+  font-size:20px;  
+  color:#00f0ff;  
+  text-shadow:0 0 10px #00f0ff;  
+  margin-top:10px;  
+}  
+  
+.start{  
+  margin-top:30px;  
+  font-size:18px;  
+  color:#00ff66;  
+  text-shadow:0 0 10px #00ff66;  
+  animation:blink 1.2s infinite;  
+}  
+  
+@keyframes blink{  
+  0%{opacity:1;}  
+  50%{opacity:0.3;}  
+  100%{opacity:1;}  
+}  
+  
+@keyframes move{  
+  0%{background-position:0%;}  
+  100%{background-position:400%;}  
+}  
+  
+/* TITLE */  
+h1{  
+  font-size:45px;  
+  margin-top:30px;  
+  background:linear-gradient(90deg,#7a00ff,#00f0ff,#ff00f7);  
+  -webkit-background-clip:text;  
+  color:transparent;  
+}  
+  
+/* BUTTON */  
+button{  
+  background:#111;  
+  border:1px solid #7a00ff;  
+  color:#7a00ff;  
+  padding:10px 15px;  
+  margin:5px;  
+  cursor:pointer;  
+}  
+button:hover{  
+  background:#7a00ff;  
+  color:black;  
+}  
+  
+/* INPUT */  
+input{  
+  padding:8px;  
+  background:#111;  
+  border:1px solid #444;  
+  color:#0ff;  
+}  
+  
+/* FOOTER */  
+footer{  
+  position:fixed;  
+  bottom:10px;  
+  width:100%;  
+  font-size:14px;  
+  color:#0f0;  
+  text-shadow:0 0 5px #0f0, 0 0 10px #0f0;  
+}  
+</style>  </head>  <body>  <!-- SPLASH SCREEN -->  <div id="splash" onclick="startSite()"  
+style="position:fixed;top:0;left:0;width:100%;height:100%;  
+background:radial-gradient(circle at center,#0a001a,#000);  
+display:flex;flex-direction:column;  
+justify-content:center;align-items:center;  
+z-index:999;cursor:pointer;">  <h1 class="logo">DK_HECK</h1>  
+<p class="creator">By XZ_tomas</p>  
+<p class="start">Pencet layar untuk memulai</p>  </div>  <canvas id="matrix"></canvas>
+
+<h1>DK_HECK</h1>  
+<p>Digital Command Interface</p>  <div>  
+<button onclick="menu(1)">1 HECK akun wa</button>  
+<button onclick="menu(2)">2 HECK akun game</button>  
+<button onclick="menu(4)">4 srlok lokasi</button>  
+</div>  <div id="output"></div>  <footer>  
+DK_HECK dibuat oleh xz_tomas • Tahun 2025 • Kamis 20 Desember  
+</footer>  <script>  
+  
+/* SPLASH */  
+function startSite(){  
+  let splash=document.getElementById("splash");  
+  splash.style.transition="opacity 1s";  
+  splash.style.opacity="0";  
+  setTimeout(()=>{  
+    splash.style.display="none";  
+  },1000);  
+}  
+  
+/* MATRIX EFFECT */  
+let canvas = document.getElementById("matrix");  
+let ctx = canvas.getContext("2d");  
+canvas.height = window.innerHeight;  
+canvas.width = window.innerWidth;  
+  
+let letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";  
+letters = letters.split("");  
+  
+let fontSize = 14;  
+let columns = canvas.width/fontSize;  
+let drops = [];  
+  
+for(let x=0;x<columns;x++) drops[x]=1;  
+  
+function draw(){  
+  ctx.fillStyle="rgba(0,0,0,0.05)";  
+  ctx.fillRect(0,0,canvas.width,canvas.height);  
+  ctx.fillStyle="#0F0";  
+  ctx.font=fontSize+"px monospace";  
+  
+  for(let i=0;i<drops.length;i++){  
+    let text=letters[Math.floor(Math.random()*letters.length)];  
+    ctx.fillText(text,i*fontSize,drops[i]*fontSize);  
+    if(drops[i]*fontSize>canvas.height && Math.random()>0.975)  
+      drops[i]=0;  
+    drops[i]++;  
+  }  
+}  
+setInterval(draw,33);  
+  
+/* KEYBOARD SOUND */  
+let audio = new Audio("https://www.soundjay.com/mechanical/keyboard-1.mp3");  
+document.addEventListener("keydown",function(){  
+  audio.currentTime=0;  
+  audio.play();  
+});  
+  
+/* MENU */  
+function menu(x){  
+  let o=document.getElementById("output");  
+  o.innerHTML="";  
+  
+  if(x==1){  
+    o.innerHTML='<br><input id="wa" placeholder="Masukan nomor wa (11 digit)"><br><button onclick="cekWA()">Proses</button><div id="hasil"></div>';  
+  }  
+  
+  if(x==2){  
+    o.innerHTML='<br><button onclick="ff()">Free Fire</button><button onclick="ml()">Mobile Legends</button><div id="game"></div>';  
+  }  
+  
+  if(x==4){  
+    o.innerHTML='<br><input id="lok" placeholder="+62 888-0284-0258"><br><button onclick="serlok()">Proses</button><div id="hasil"></div>';  
+  }  
+}  
+  
+function loading(target, callback){  
+  target.innerHTML='<p>Processing...</p>';  
+  setTimeout(callback,1200);  
+}  
+  
+function cekWA(){  
+  let no=document.getElementById("wa").value;  
+  let hasil=document.getElementById("hasil");  
+  loading(hasil,function(){  
+    if(no.length==11){  
+      hasil.innerHTML="✅ Nomor telah sukses diproses.";  
+    }else{  
+      hasil.innerHTML="❌ Maaf nomor tidak ditemukan.";  
+    }  
+  });  
+}  
+  
+function ff(){  
+  document.getElementById("game").innerHTML=  
+  '<br><input id="ffid" placeholder="ID FF (12 digit)">'+  
+  '<button onclick="cekFF()">Proses</button>'+  
+  '<div id="hasilff"></div>';  
+}  
+  
+function cekFF(){  
+  let id=document.getElementById("ffid").value;  
+  let hasil=document.getElementById("hasilff");  
+  loading(hasil,function(){  
+    if(id.length==12){  
+      hasil.innerHTML="✅ Akun berhasil diakses.";  
+    }else{  
+      hasil.innerHTML="❌ ID tidak valid.";  
+    }  
+  });  
+}  
+  
+function ml(){  
+  document.getElementById("game").innerHTML=  
+  '<br><input id="mlid" placeholder="ID / Nama akun ML">'+  
+  '<button onclick="cekML()">Proses</button>'+  
+  '<div id="hasilml"></div>';  
+}  
+  
+function cekML(){  
+  let id=document.getElementById("mlid").value;  
+  let hasil=document.getElementById("hasilml");  
+  loading(hasil,function(){  
+    if(id.length>=5){  
+      hasil.innerHTML="✅ Akun berhasil diakses.";  
+    }else{  
+      hasil.innerHTML="❌ Data tidak valid.";  
+    }  
+  });  
+}  
+  
+function serlok(){  
+  let no=document.getElementById("lok").value;  
+  let hasil=document.getElementById("hasil");  
+  let clean=no.replace(/[\s-]/g,"");  
+  
+  loading(hasil,function(){  
+    if(clean=="+6288802840258"){  
+      hasil.innerHTML=  
+      "✅ Lokasi ditemukan.<br><br>"+  
+      "Kota: Bandung<br>"+  
+      "Kecamatan: Coblong<br>"+  
+      "Desa: Dago<br>"+  
+      "Kode Pos: 40135";  
+    }else{  
+      hasil.innerHTML="❌ Nomor tidak ditemukan.";  
+    }  
+  });  
+}  
+  
+</script>  </body>  
+  </html>
